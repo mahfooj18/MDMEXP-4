@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sports Player Showcase</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<h1>Sports Player Showcase</h1>
+
+<div class="container">
+    <img id="playerImage" src="player1.jpg">
+
+    <h2 id="playerName">Player Name</h2>
+    <p id="playerSport">Sport: </p>
+    <p id="playerInfo">Player Information</p>
+
+    <button onclick="showPlayer1()">Player 1</button>
+    <button onclick="showPlayer2()">Player 2</button>
+
+    <button id="hideBtn">Hide</button>
+    <button id="showBtn">Show</button>
+    <button id="toggleBtn">Toggle</button>
+    <button id="animateBtn">Animate</button>
+</div>
+
+<script>
+function showPlayer1() {
+    document.getElementById("playerName").innerHTML = "Virat Kohli";
+    document.getElementById("playerSport").innerHTML = "Sport: Cricket";
+    document.getElementById("playerInfo").innerHTML = "One of the most famous cricketers in the world and former Indian captain.";
+    document.getElementById("playerImage").src = "player1.jpg";
+}
+
+function showPlayer2() {
+    document.getElementById("playerName").innerHTML = "Cristiano Ronaldo";
+    document.getElementById("playerSport").innerHTML = "Sport: Football";
+    document.getElementById("playerInfo").innerHTML = "World famous Portuguese football player.";
+    document.getElementById("playerImage").src = "player2.jpg";
+}
+
+$(document).ready(function(){
+    $("#hideBtn").click(function(){ $("#playerImage").hide(); });
+    $("#showBtn").click(function(){ $("#playerImage").show(); });
+    $("#toggleBtn").click(function(){ $("#playerImage").toggle(); });
+    $("#animateBtn").click(function(){
+        $("#playerImage").animate({width:"300px",height:"300px"});
+    });
+});
+</script>
+
+</body>
+</html>
